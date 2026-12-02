@@ -133,7 +133,7 @@ def main():
 
     import psycopg
     dsn = os.environ["DATABASE_URL"]
-    with psycopg.connect(dsn, connect_timeout=15) as con:
+    with psycopg.connect(dsn, connect_timeout=15, prepare_threshold=None) as con:
         with con.cursor() as cur:
             cur.executemany(
                 "insert into ekstern_helsesjekk (run_id, sjekk, url, ok, status, ms, forsok, detalj) "
